@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, Milenka 🌻</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --amber: #FFA500;
+    --brown: #5C3317;
+    --leaf: #4A7C3F;
+    --cream: #FFF9EC;
+    --blush: #FFE0B2;
+    --pink: #FF6B8A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(160deg, #fff8e1 0%, #ffe0b2 50%, #fff3cd 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Sparkles background */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFD700cc, transparent);
+    animation: sparkle-float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes sparkle-float {
+    0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-20px) scale(1.2); }
+  }
+
+  /* Intro overlay */
+  #intro {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 100;
+    cursor: pointer;
+    transition: opacity 1s ease, visibility 1s;
+  }
+  #intro.hidden { opacity: 0; visibility: hidden; }
+
+  .intro-flower {
+    font-size: 90px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(5deg); }
+  }
+
+  .intro-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--brown);
+    margin-top: 20px;
+    text-align: center;
+  }
+  .intro-sub {
+    font-size: 1rem;
+    color: #a0522d;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* Main content */
+  #main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    padding: 20px;
+  }
+  #main.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== BOUQUET ===== */
+  .bouquet {
+    position: relative;
+    width: 340px;
+    height: 420px;
+    margin-bottom: 10px;
+  }
+
+  /* Stems */
+  .stem-wrap {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 200px;
+  }
+
+  .stem {
+    position: absolute;
+    bottom: 0;
+    width: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to top, #2d5a1b, var(--leaf));
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite;
+  }
+  .stem:nth-child(1) { left: 30px;  height: 160px; transform: rotate(-18deg); animation-delay: 0s; }
+  .stem:nth-child(2) { left: 55px;  height: 185px; transform: rotate(-8deg);  animation-delay: 0.3s; }
+  .stem:nth-child(3) { left: 82px;  height: 200px; transform: rotate(0deg);   animation-delay: 0.15s; }
+  .stem:nth-child(4) { left: 108px; height: 180px; transform: rotate(9deg);   animation-delay: 0.45s; }
+  .stem:nth-child(5) { left: 133px; height: 155px; transform: rotate(19deg);  animation-delay: 0.6s; }
+
+  @keyframes sway {
+    0%,100% { transform-origin: bottom center; }
+    25% { margin-left: 3px; }
+    75% { margin-left: -3px; }
+  }
+
+  /* Leaves */
+  .leaf {
+    position: absolute;
+    width: 28px;
+    height: 14px;
+    background: var(--leaf);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.9;
+  }
+
+  /* Sunflowers */
+  .flower {
+    position: absolute;
+    animation: bloom 0.8s cubic-bezier(0.34,1.56,0.64,1) both, sway-flower 3.5s ease-in-out infinite;
+  }
+  .flower.f1 { bottom: 200px; left: 18px;   animation-delay: 0.2s, 0.5s; }
+  .flower.f2 { bottom: 228px; left: 72px;  animation-delay: 0.4s, 0.3s; }
+  .flower.f3 { bottom: 238px; left: 132px; animation-delay: 0.1s, 0s;   }
+  .flower.f4 { bottom: 225px; left: 192px; animation-delay: 0.35s,0.6s; }
+  .flower.f5 { bottom: 198px; left: 242px; animation-delay: 0.25s,0.8s; }
+
+  @keyframes bloom {
+    0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+  @keyframes sway-flower {
+    0%,100% { transform: rotate(0deg); }
+    25%     { transform: rotate(3deg); }
+    75%     { transform: rotate(-3deg); }
+  }
+
+  .sunflower {
+    position: relative;
+    width: 68px;
+    height: 68px;
+  }
+  .sunflower.small { width: 54px; height: 54px; }
+
+  /* Petals ring */
+  .petals {
+    position: absolute; inset: 0;
+    animation: spin-slow 20s linear infinite;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  .petal {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+  .petal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34%;
+    height: 42%;
+    background: radial-gradient(ellipse at center, #FFE033, #FFB300);
+    border-radius: 50% 50% 30% 30%;
+    box-shadow: 0 0 8px #FFD70066;
+  }
+  .small .petal::before { width: 30%; height: 38%; }
+
+  /* Generate 12 petals */
+  .petal:nth-child(1)  { transform: rotate(0deg); }
+  .petal:nth-child(2)  { transform: rotate(30deg); }
+  .petal:nth-child(3)  { transform: rotate(60deg); }
+  .petal:nth-child(4)  { transform: rotate(90deg); }
+  .petal:nth-child(5)  { transform: rotate(120deg); }
+  .petal:nth-child(6)  { transform: rotate(150deg); }
+  .petal:nth-child(7)  { transform: rotate(180deg); }
+  .petal:nth-child(8)  { transform: rotate(210deg); }
+  .petal:nth-child(9)  { transform: rotate(240deg); }
+  .petal:nth-child(10) { transform: rotate(270deg); }
+  .petal:nth-child(11) { transform: rotate(300deg); }
+  .petal:nth-child(12) { transform: rotate(330deg); }
+
+  /* Center disk */
+  .center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 38%;
+    height: 38%;
+    background: radial-gradient(circle at 40% 35%, #7B4A00, #3D1F00);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.5), 0 0 12px #5C3317;
+    z-index: 2;
+  }
+
+  /* Wrapping paper */
+  .wrap {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 110px;
+    background: linear-gradient(160deg, #FFB74D, #FF8C00);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+    z-index: 5;
+    box-shadow: inset 0 -4px 12px rgba(0,0,0,0.15);
+  }
+  .wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,255,255,0.12) 10px,
+      rgba(255,255,255,0.12) 20px
+    );
+    clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* Ribbon */
+  .ribbon {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+  }
+  .ribbon-bow {
+    width: 60px;
+    height: 28px;
+    position: relative;
+  }
+  .bow-left, .bow-right {
+    position: absolute;
+    width: 28px; height: 20px;
+    background: var(--pink);
+    border-radius: 50%;
+    top: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .bow-left  { left: 0;  transform: rotate(-20deg); }
+  .bow-right { right: 0; transform: rotate(20deg); }
+  .bow-knot {
+    position: absolute;
+    width: 14px; height: 14px;
+    background: #FF4081;
+    border-radius: 50%;
+    top: 7px; left: 23px;
+    z-index: 2;
+  }
+
+  /* ===== MESSAGE ===== */
+  .message-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,180,0,0.4);
+    border-radius: 20px;
+    padding: 22px 36px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(255,165,0,0.2);
+    animation: float 4s ease-in-out infinite;
+    margin-top: 10px;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .message-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--brown);
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .heart {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 2.2rem;
+    animation: heartbeat 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px #FF6B8Acc);
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.3); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.2); }
+    56%     { transform: scale(1); }
+  }
+
+  /* Music note indicator */
+  .music-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 16px;
+    height: 24px;
+  }
+  .music-bar span {
+    display: block;
+    width: 5px;
+    background: linear-gradient(to top, #FFB300, #FFD700);
+    border-radius: 3px;
+    animation: eq 0.8s ease-in-out infinite alternate;
+  }
+  .music-bar span:nth-child(1) { height: 8px;  animation-delay: 0s; }
+  .music-bar span:nth-child(2) { height: 20px; animation-delay: 0.15s; }
+  .music-bar span:nth-child(3) { height: 14px; animation-delay: 0.3s; }
+  .music-bar span:nth-child(4) { height: 22px; animation-delay: 0.45s; }
+  .music-bar span:nth-child(5) { height: 10px; animation-delay: 0.6s; }
+  @keyframes eq {
+    from { transform: scaleY(0.3); }
+    to   { transform: scaleY(1); }
+  }
+
+  .music-label {
+    font-size: 0.75rem;
+    color: #a0522d;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+
+  /* Confetti petals on click */
+  .confetti-petal {
+    position: fixed;
+    font-size: 1.4rem;
+    pointer-events: none;
+    animation: fall 1.8s ease-in forwards;
+    z-index: 200;
+  }
+  @keyframes fall {
+    0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(400px) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro" onclick="startExperience()">
+  <div class="intro-flower">🌻</div>
+  <p class="intro-text">Tienes un mensaje especial</p>
+  <p class="intro-sub">✨ Toca para abrir ✨</p>
+</div>
+
+<!-- SPARKLES -->
+<div id="sparkles"></div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <div class="bouquet">
+
+    <!-- STEMS -->
+    <div class="stem-wrap">
+      <div class="stem"></div>
+      <div class="stem"></div>
+      <div class="stem"></div>
+      <div class="stem"></div>
+      <div class="stem"></div>
+    </div>
+
+    <!-- FLOWERS -->
+    <div class="flower f1">
+      <div class="sunflower small">
+        <div class="petals">
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        </div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower f2">
+      <div class="sunflower">
+        <div class="petals">
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        </div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower f3">
+      <div class="sunflower">
+        <div class="petals">
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        </div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower f4">
+      <div class="sunflower">
+        <div class="petals">
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        </div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower f5">
+      <div class="sunflower small">
+        <div class="petals">
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        </div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <!-- RIBBON -->
+    <div class="ribbon">
+      <div class="ribbon-bow">
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+        <div class="bow-knot"></div>
+      </div>
+    </div>
+
+    <!-- WRAPPING PAPER -->
+    <div class="wrap"></div>
+  </div>
+
+  <!-- MESSAGE -->
+  <div class="message-card" onclick="spawnPetals(event)">
+    <div class="message-text">
+      Para ti con mucho cariño, Mile
+      <span class="heart">♥</span>
+    </div>
+    <p class="music-label">💛 Te quiero un monton</p>
+  </div>
+
+</div>
+
+<script>
+  // ── Sparkles ──
+  function createSparkles() {
+    const container = document.getElementById('sparkles');
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const size = Math.random() * 8 + 4;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}vw;
+        animation-duration:${Math.random()*6+5}s;
+        animation-delay:${Math.random()*6}s;
+      `;
+      container.appendChild(s);
+    }
+  }
+  createSparkles();
+
+  // ── Intro → Main ──
+  function startExperience() {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('main').classList.add('visible');
+  }
+
+  // ── Confetti petals ──
+  function spawnPetals(e) {
+    const emojis = ['🌻','✨','🌟','💛','🌼','⭐'];
+    for (let i = 0; i < 10; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-petal';
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.cssText = `
+        left:${e.clientX + (Math.random()-0.5)*120}px;
+        top:${e.clientY - 20}px;
+        animation-delay:${Math.random()*0.4}s;
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+  }
+</script>
+</body>
+</html>
